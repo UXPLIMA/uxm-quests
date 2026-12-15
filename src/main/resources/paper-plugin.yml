@@ -1,0 +1,92 @@
+name: uxmQuests
+version: '${version}'
+main: com.uxplima.quests.bootstrap.QuestsPlugin
+loader: com.uxplima.quests.bootstrap.QuestsLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Daily quests, in any number of languages.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    CoreProtect:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmquests.use:
+    description: Open the quest window and read your own boards
+    default: true
+  uxmquests.language:
+    description: Choose the language you read this plugin in
+    default: true
+  uxmquests.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmquests.reroll:
+    description: Swap a quest you do not want
+    default: true
+  uxmquests.count.*:
+    description: How many quests a player is dealt, as a number on the node
+    default: op
+  uxmquests.rerolls.*:
+    description: How many rerolls a player gets, as a number on the node
+    default: op
+
+  uxmquests.bypass:
+    description: Count progress the anti-glitch rules would otherwise refuse
+    default: op
+
+  uxmquests.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+    children:
+      uxmquests.admin.language: true
+      uxmquests.admin.finish: true
+      uxmquests.admin.reset: true
+      uxmquests.admin.inspect: true
+      uxmquests.admin.trigger: true
+      uxmquests.admin.pass: true
+      uxmquests.admin.doctor: true
+      uxmquests.admin.version: true
+      uxmquests.admin.reload: true
+  uxmquests.admin.finish:
+    description: Finish a quest for a player
+    default: op
+  uxmquests.admin.reset:
+    description: Deal a player a new board
+    default: op
+  uxmquests.admin.inspect:
+    description: Read another player's boards
+    default: op
+  uxmquests.admin.trigger:
+    description: Raise an occurrence by hand, to try a quest out
+    default: op
+  uxmquests.admin.pass:
+    description: Change what a player holds in the pass
+    default: op
+  uxmquests.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmquests.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmquests.admin.reload:
+    description: Read the configuration, the groups and the passes again
+    default: op
