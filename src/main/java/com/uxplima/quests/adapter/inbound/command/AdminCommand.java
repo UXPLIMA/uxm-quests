@@ -29,13 +29,14 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.common.Durations;
 import com.uxplima.uxmlib.health.HealthCheck;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 import org.jspecify.annotations.Nullable;
 
-@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmquests", description = "Administer the plugin")
+@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmquests", description = "Manage the quests")
 public final class AdminCommand {
 
     public static final String KEY = "uxmquests";
@@ -84,7 +85,7 @@ public final class AdminCommand {
         this.another = Objects.requireNonNull(another, "another");
     }
 
-    @FromConfig(value = "pass-xp", fallbackName = "pass xp", description = "Give a player pass experience by hand")
+    @FromConfig(value = "pass-xp", fallbackName = "pass xp", description = "Give a player pass experience")
     @Permission("uxmquests.admin.pass")
     public void passXp(
             Sender sender,
@@ -105,7 +106,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "pass-booster",
             fallbackName = "pass booster",
-            description = "Start a booster, for one player or for the whole server")
+            description = "Start a booster for a player or the server")
     @Permission("uxmquests.admin.pass")
     public void passBooster(
             Sender sender,
@@ -131,7 +132,7 @@ public final class AdminCommand {
                 Text.placeholder("time", Durations.approximate(span)));
     }
 
-    @FromConfig(value = "pass-top", fallbackName = "pass top", description = "The top of a pass")
+    @FromConfig(value = "pass-top", fallbackName = "pass top", description = "See the best players of a pass")
     @Permission("uxmquests.admin.inspect")
     public void passTop(Sender sender, @Arg("pass") String pass, @Arg("season") int season) {
         QuestId id = questId(sender, pass);
@@ -160,7 +161,7 @@ public final class AdminCommand {
         }
     }
 
-    @FromConfig(value = "trigger", fallbackName = "trigger", description = "Advance a trigger objective by command")
+    @FromConfig(value = "trigger", fallbackName = "trigger", description = "Advance a trigger task for a player")
     @Permission("uxmquests.admin.trigger")
     public void trigger(
             Sender sender,
@@ -181,10 +182,7 @@ public final class AdminCommand {
                 Text.placeholder("amount", String.valueOf(counted)));
     }
 
-    @FromConfig(
-            value = "types",
-            fallbackName = "types",
-            description = "Every name a group file may write as a task type")
+    @FromConfig(value = "types", fallbackName = "types", description = "List the task types a quest can use")
     @Permission("uxmquests.admin.inspect")
     public void types(Sender sender) {
         List<String> names = types.names();
@@ -195,10 +193,7 @@ public final class AdminCommand {
         }
     }
 
-    @FromConfig(
-            value = "problems",
-            fallbackName = "problems",
-            description = "What the last load of the files could not read")
+    @FromConfig(value = "problems", fallbackName = "problems", description = "List the errors found in the quest files")
     @Permission("uxmquests.admin.inspect")
     public void problems(Sender sender) {
         List<String> found = problems.all();
@@ -213,10 +208,7 @@ public final class AdminCommand {
         }
     }
 
-    @FromConfig(
-            value = "reset-board",
-            fallbackName = "reset board",
-            description = "Throw a player's board away, so their next look draws a new one")
+    @FromConfig(value = "reset-board", fallbackName = "reset board", description = "Give a player a new quest board")
     @Permission("uxmquests.admin.reset")
     public void resetBoard(
             Sender sender,
@@ -241,7 +233,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "reset-totals",
             fallbackName = "reset totals",
-            description = "Forget everything a player has ever finished")
+            description = "Clear a player's count of finished quests")
     @Permission("uxmquests.admin.reset")
     public void resetTotals(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String player) {
         UUID id = uuidOf(sender, player);
@@ -252,7 +244,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.ADMIN_TOTALS_RESET, Text.placeholder("player", player));
     }
 
-    @FromConfig(value = "totals", fallbackName = "totals", description = "How many quests a player has ever finished")
+    @FromConfig(value = "totals", fallbackName = "totals", description = "See how many quests a player finished")
     @Permission("uxmquests.admin.inspect")
     public void totals(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String player) {
         UUID id = uuidOf(sender, player);
@@ -266,7 +258,7 @@ public final class AdminCommand {
                 Text.placeholder("total", String.valueOf(admin.totalsOf(id).overall())));
     }
 
-    @FromConfig(value = "finish", fallbackName = "finish", description = "Finish one quest of a player's board at once")
+    @FromConfig(value = "finish", fallbackName = "finish", description = "Finish a quest for a player")
     @Permission("uxmquests.admin.finish")
     public void finish(
             Sender sender,
@@ -321,7 +313,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmquests.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -333,13 +325,13 @@ public final class AdminCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmquests.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String name) {
         another.reset(sender.bukkit(), name);
     }
 
-    @FromConfig(value = "reload", fallbackName = "reload", description = "Read the configuration and the content again")
+    @FromConfig(value = "reload", fallbackName = "reload", description = "Reload the config and content files")
     @Permission("uxmquests.admin.reload")
     public void reload(Sender sender) {
         long startedAt = System.nanoTime();
@@ -356,13 +348,13 @@ public final class AdminCommand {
         }
     }
 
-    @FromConfig(value = "version", fallbackName = "version", description = "Read the version this server runs")
+    @FromConfig(value = "version", fallbackName = "version", description = "Show the plugin version")
     @Permission("uxmquests.admin.version")
     public void version(Sender sender) {
         messages.send(sender.bukkit(), Keys.VERSION, Text.placeholder("version", version));
     }
 
-    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Say how this plugin is")
+    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Check the plugin and list any problem")
     @Permission("uxmquests.admin.doctor")
     public void doctor(Sender sender) {
         messages.send(sender.bukkit(), Keys.DOCTOR_HEADER);
@@ -370,6 +362,7 @@ public final class AdminCommand {
     }
 
     private void say(Sender sender, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     sender.bukkit(),
@@ -378,8 +371,8 @@ public final class AdminCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(sender.bukkit(), entry)),
+                    Text.component("said", lines.said(sender.bukkit(), entry)));
         }
         messages.send(sender.bukkit(), report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }
