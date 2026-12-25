@@ -3,6 +3,7 @@ package com.uxplima.quests.adapter.outbound;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.quests.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -15,15 +16,15 @@ public final class PluginHealth {
                 "storage",
                 () -> answers.getAsBoolean()
                         ? HealthResult.ok(where.get())
-                        : HealthResult.fail("the storage did not answer: no quest progress and no pass level is kept"));
+                        : HealthResult.fail(Keys.DOCTOR_STORAGE_SILENT));
     }
 
     public static HealthCheck windows(java.util.function.IntSupplier read) {
         return check("windows", () -> {
             int count = read.getAsInt();
             return count == 0
-                    ? HealthResult.fail("no window was read: nothing this plugin draws can open")
-                    : HealthResult.ok(count + " read");
+                    ? HealthResult.fail(Keys.DOCTOR_WINDOWS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_WINDOWS_READ, "count", count);
         });
     }
 

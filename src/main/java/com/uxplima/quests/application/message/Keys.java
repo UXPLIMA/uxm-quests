@@ -186,11 +186,11 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something went wrong while running this command. The console holds the reason."),
     COMMAND_ON_COOLDOWN(
             "command.on-cooldown", "<etag:'ERROR'> <body>Wait <value><time><body> before you use this again."),
+    COMMAND_USAGE_HEADER("command.usage-header", "<h:'Usage'>"),
     COMMAND_HELP_HEADER(
             "command.help-header", "<h:'Help'> <dim>/<value><command> <dim>(<value><page><dim>/<value><pages><dim>)"),
-    COMMAND_HELP_COMMAND("command.help-command", "<value><command>"),
-    COMMAND_HELP_SEPARATOR("command.help-separator", "<dim> : "),
-    COMMAND_HELP_DESCRIPTION("command.help-description", "<subtext><description>"),
+    COMMAND_HELP_ENTRY("command.help-entry", "<value>/<command><dim><arguments> • <subtext><description>"),
+    COMMAND_HELP_ENTRY_BARE("command.help-entry-bare", "<value>/<command><dim><arguments>"),
     COMMAND_HELP_FILL_HINT("command.help-fill-hint", "<subtext>Click to write this command."),
     COMMAND_HELP_PAGE_HINT("command.help-page-hint", "<subtext>Page <value><page>"),
     COMMAND_HELP_PREVIOUS("command.help-previous", "<value>« previous"),
@@ -203,8 +203,16 @@ public enum Keys implements MessageKey {
     DOCTOR_WELL("admin.doctor.well", "<tag:'QUESTS'> <body>Everything answered."),
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
-            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it.");
+            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
+    DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_STORAGE_SILENT(
+            "admin.doctor.storage.silent", "the storage did not answer, so quests and pass levels are not saved"),
+    DOCTOR_WINDOWS_NONE("admin.doctor.windows.none", "no menu file was read, so no menu can open"),
+    DOCTOR_WINDOWS_READ("admin.doctor.windows.read", "<count> read");
     private static final Map<String, Keys> FEEDBACK = feedbackKeys();
+
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
 
     private final String path;
     private final String defaultTemplate;

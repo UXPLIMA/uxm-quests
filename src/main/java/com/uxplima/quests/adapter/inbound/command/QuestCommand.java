@@ -86,10 +86,7 @@ public final class QuestCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "pass",
-            fallbackName = "pass",
-            description = "Every pass this server runs, and where the player stands in each")
+    @FromConfig(value = "pass", fallbackName = "pass", description = "See the passes and your tier in each")
     @PlayerOnly
     public void pass(Sender sender) {
         Player player = player(sender);
@@ -120,7 +117,7 @@ public final class QuestCommand {
     @FromConfig(
             value = "pass-claim",
             fallbackName = "pass claim",
-            description = "Take every pass reward the player has reached and not yet taken")
+            description = "Take every pass reward you have reached")
     @PlayerOnly
     public void passClaim(Sender sender, @Arg("pass") String pass) {
         Player player = player(sender);
@@ -161,7 +158,7 @@ public final class QuestCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "start", fallbackName = "start", description = "Start a quest a catalogue offered")
+    @FromConfig(value = "start", fallbackName = "start", description = "Start a quest from a catalogue")
     @PlayerOnly
     public void start(
             Sender sender, @Arg("group") @SuggestUsing(GroupSuggestions.KEY) String group, @Arg("quest") String quest) {
@@ -202,7 +199,7 @@ public final class QuestCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "claim", fallbackName = "claim", description = "Take the reward of a quest that is finished")
+    @FromConfig(value = "claim", fallbackName = "claim", description = "Take the reward of a finished quest")
     @PlayerOnly
     public void claim(
             Sender sender, @Arg("group") @SuggestUsing(GroupSuggestions.KEY) String group, @Arg("quest") String quest) {
@@ -232,10 +229,7 @@ public final class QuestCommand {
     }
 
     @Permission(REROLL)
-    @FromConfig(
-            value = "reroll",
-            fallbackName = "reroll",
-            description = "Swap one quest a player does not want for another one from the same pool")
+    @FromConfig(value = "reroll", fallbackName = "reroll", description = "Swap one of your quests for another")
     @PlayerOnly
     public void reroll(
             Sender sender, @Arg("group") @SuggestUsing(GroupSuggestions.KEY) String group, @Arg("quest") String quest) {
@@ -333,10 +327,7 @@ public final class QuestCommand {
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @PlayerOnly
     public void language(Sender sender) {
         Player player = player(sender);
@@ -348,10 +339,7 @@ public final class QuestCommand {
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
         Player player = player(sender);
@@ -377,10 +365,7 @@ public final class QuestCommand {
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
         Player player = player(sender);
